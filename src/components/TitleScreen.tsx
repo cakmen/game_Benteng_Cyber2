@@ -1,19 +1,25 @@
 import React from 'react';
-import { ArrowRight, RotateCcw, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Home, RotateCcw, ShieldCheck } from 'lucide-react';
 import { getCompletedAreasCount, INITIAL_DEFENSE_POWER } from '../game/engine';
 import type { GameProgressState } from '../game/types';
 import { HeroFortressIllustration } from './FortressArt';
 
 interface TitleScreenProps {
   progress: GameProgressState;
+  lumiNotice?: string | null;
+  onDismissNotice?: () => void;
   onStartMission: () => void;
   onResetMission: () => void;
+  onReturnLumiHome: () => void;
 }
 
 export const TitleScreen: React.FC<TitleScreenProps> = ({
   progress,
+  lumiNotice,
+  onDismissNotice,
   onStartMission,
   onResetMission,
+  onReturnLumiHome,
 }) => {
   const completedCount = getCompletedAreasCount(progress);
   const hasStarted =
@@ -70,7 +76,34 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                   <span>Ulangi Misi</span>
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={onReturnLumiHome}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 min-h-[48px] text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+              >
+                <Home className="w-4 h-4" aria-hidden="true" />
+                <span>Beranda Lumi</span>
+              </button>
             </div>
+
+            {lumiNotice && (
+              <div
+                role="status"
+                className="rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-sm text-sky-950 flex items-start justify-between gap-3"
+              >
+                <p className="leading-relaxed">{lumiNotice}</p>
+                {onDismissNotice && (
+                  <button
+                    type="button"
+                    onClick={onDismissNotice}
+                    className="text-xs font-bold text-sky-800 hover:text-sky-950 shrink-0 px-2 py-1 cursor-pointer"
+                  >
+                    Tutup
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right Column: Hero Fortress SVG Illustration */}
