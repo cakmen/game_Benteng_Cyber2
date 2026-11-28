@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Home, RotateCcw, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RotateCcw, ShieldCheck } from 'lucide-react';
 import { getCompletedAreasCount, INITIAL_DEFENSE_POWER } from '../game/engine';
 import type { GameProgressState } from '../game/types';
 import { HeroFortressIllustration } from './FortressArt';
@@ -78,8 +78,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 onClick={onGoBackHistory}
                 className="inline-flex items-center justify-center gap-2 px-4 py-3.5 min-h-[48px] text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
               >
-                <Home className="w-4 h-4" aria-hidden="true" />
-                <span>Beranda</span>
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <span>Kembali ke Lumi</span>
               </button>
             </div>
           </div>

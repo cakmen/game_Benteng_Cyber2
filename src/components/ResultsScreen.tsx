@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Home, LayoutGrid, RotateCcw } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Home, LayoutGrid, RotateCcw } from 'lucide-react';
 import { LEARNED_HABITS_SUMMARY } from '../data/missionData';
 import { computeFinalEvaluation } from '../game/engine';
 import type { GameProgressState } from '../game/types';
@@ -9,14 +9,16 @@ interface ResultsScreenProps {
   progress: GameProgressState;
   onRepeatMission: () => void;
   onBackDashboard: () => void;
-  onGoHome: () => void;
+  onGoTitle: () => void;
+  onGoBackHistory: () => void;
 }
 
 export const ResultsScreen: React.FC<ResultsScreenProps> = ({
   progress,
   onRepeatMission,
   onBackDashboard,
-  onGoHome,
+  onGoTitle,
+  onGoBackHistory,
 }) => {
   const result = computeFinalEvaluation(progress);
 
@@ -107,11 +109,20 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
 
           <button
             type="button"
-            onClick={onGoHome}
+            onClick={onGoTitle}
             className="inline-flex items-center gap-2 px-5 py-3 min-h-[48px] text-sm sm:text-base font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
-            <span>Beranda</span>
+            <span>Beranda Game</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onGoBackHistory}
+            className="inline-flex items-center gap-2 px-5 py-3 min-h-[48px] text-sm sm:text-base font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali ke Lumi</span>
           </button>
         </div>
       </section>

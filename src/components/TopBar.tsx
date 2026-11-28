@@ -1,25 +1,21 @@
 import React from 'react';
-import { Home, LayoutGrid, Shield } from 'lucide-react';
+import { ArrowLeft, Home, Shield } from 'lucide-react';
 import { getCompletedAreasCount, getDefenseStatusLabel } from '../game/engine';
 import type { GameProgressState } from '../game/types';
 
 interface TopBarProps {
   progress: GameProgressState;
   onGoTitle: () => void;
-  onGoDashboard: () => void;
-  onGoHome: () => void;
+  onGoBackHistory: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
   progress,
   onGoTitle,
-  onGoDashboard,
-  onGoHome,
+  onGoBackHistory,
 }) => {
   const completedCount = getCompletedAreasCount(progress);
   const status = getDefenseStatusLabel(progress.defensePower);
-  const showDashboardBtn =
-    progress.currentScreen !== 'dashboard' && progress.currentScreen !== 'title';
 
   const statusTextColor =
     status.tone === 'strong'
@@ -72,26 +68,24 @@ export const TopBar: React.FC<TopBarProps> = ({
           </span>
         </div>
 
-        {/* Zone 3: Navigation Actions */}
+        {/* Zone 3: Two Separate Navigation Buttons */}
         <div className="flex items-center gap-2 shrink-0">
-          {showDashboardBtn && (
-            <button
-              type="button"
-              onClick={onGoDashboard}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
-            >
-              <LayoutGrid className="w-4 h-4" aria-hidden="true" />
-              <span>Dashboard</span>
-            </button>
-          )}
           <button
             type="button"
-            onClick={onGoHome}
-            aria-label="Beranda"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+            onClick={onGoTitle}
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
-            <span>Beranda</span>
+            <span>Beranda Game</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onGoBackHistory}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali ke Lumi</span>
           </button>
         </div>
       </div>

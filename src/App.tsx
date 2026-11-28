@@ -140,8 +140,7 @@ export default function App() {
       <TopBar
         progress={progress}
         onGoTitle={() => navigateTo('title')}
-        onGoDashboard={() => navigateTo('dashboard')}
-        onGoHome={handleGoBackHistory}
+        onGoBackHistory={handleGoBackHistory}
       />
 
       <div className="flex-1">
@@ -194,7 +193,8 @@ export default function App() {
             progress={progress}
             onRepeatMission={handleResetAndDashboard}
             onBackDashboard={() => navigateTo('dashboard')}
-            onGoHome={handleGoBackHistory}
+            onGoTitle={() => navigateTo('title')}
+            onGoBackHistory={handleGoBackHistory}
           />
         )}
       </div>
