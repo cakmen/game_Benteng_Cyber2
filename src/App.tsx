@@ -14,6 +14,7 @@ import {
   loadProgressFromSession,
   saveProgressToSession,
 } from './game/engine';
+import { navigateBackHome } from './game/historyNav';
 import type { AreaNumber, GameProgressState, ScreenId } from './game/types';
 
 function resolveInitialState(): GameProgressState {
@@ -63,7 +64,7 @@ export default function App() {
   };
 
   const handleGoBackHistory = () => {
-    window.history.back();
+    navigateBackHome(() => navigateTo('title'));
   };
 
   const handleStartMission = () => {
