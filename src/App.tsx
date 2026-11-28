@@ -62,6 +62,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const handleGoBackHistory = () => {
+    window.history.back();
+  };
+
   const handleStartMission = () => {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
@@ -125,6 +129,7 @@ export default function App() {
         progress={progress}
         onStartMission={handleStartMission}
         onResetMission={handleResetMission}
+        onGoBackHistory={handleGoBackHistory}
       />
     );
   }
@@ -133,8 +138,9 @@ export default function App() {
     <div className="min-h-screen bg-[#f3f6fb] text-slate-900 flex flex-col">
       <TopBar
         progress={progress}
-        onGoHome={() => navigateTo('title')}
+        onGoTitle={() => navigateTo('title')}
         onGoDashboard={() => navigateTo('dashboard')}
+        onGoHome={handleGoBackHistory}
       />
 
       <div className="flex-1">
@@ -187,7 +193,7 @@ export default function App() {
             progress={progress}
             onRepeatMission={handleResetAndDashboard}
             onBackDashboard={() => navigateTo('dashboard')}
-            onGoHome={() => navigateTo('title')}
+            onGoHome={handleGoBackHistory}
           />
         )}
       </div>

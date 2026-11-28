@@ -5,14 +5,16 @@ import type { GameProgressState } from '../game/types';
 
 interface TopBarProps {
   progress: GameProgressState;
-  onGoHome: () => void;
+  onGoTitle: () => void;
   onGoDashboard: () => void;
+  onGoHome: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
   progress,
-  onGoHome,
+  onGoTitle,
   onGoDashboard,
+  onGoHome,
 }) => {
   const completedCount = getCompletedAreasCount(progress);
   const status = getDefenseStatusLabel(progress.defensePower);
@@ -39,7 +41,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         {/* Zone 1: Brand Title */}
         <button
           type="button"
-          onClick={onGoHome}
+          onClick={onGoTitle}
           className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
         >
           <div className="w-9 h-9 rounded-lg bg-sky-700 text-white flex items-center justify-center shrink-0">
