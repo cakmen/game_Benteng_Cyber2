@@ -1,0 +1,6 @@
+{
+  "name": "Misi 6: Benteng Cyber Guardian",
+  "description": "Media pembelajaran interaktif Informatika SMP tentang keamanan digital, mengenali ancaman, dan melindungi sistem sebagai penjaga benteng digital.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
