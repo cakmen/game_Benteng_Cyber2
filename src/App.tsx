@@ -7,7 +7,6 @@ import { DashboardScreen } from './components/DashboardScreen';
 import { ResultsScreen } from './components/ResultsScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { TopBar } from './components/TopBar';
-import { LUMI_HOME_URL } from './config/lumi';
 import {
   applyDefenseDelta,
   createInitialProgressState,
@@ -15,7 +14,6 @@ import {
   loadProgressFromSession,
   saveProgressToSession,
 } from './game/engine';
-import { triggerReturnToLumiHome } from './game/lumiNav';
 import type { AreaNumber, GameProgressState, ScreenId } from './game/types';
 
 function resolveInitialState(): GameProgressState {
@@ -33,7 +31,6 @@ export default function App() {
   const [progress, setProgress] = useState<GameProgressState>(() =>
     resolveInitialState(),
   );
-  const [lumiNotice, setLumiNotice] = useState<string | null>(null);
 
   useEffect(() => {
     saveProgressToSession(progress);
@@ -61,16 +58,8 @@ export default function App() {
   }, [progress.currentScreen]);
 
   const navigateTo = (screen: ScreenId) => {
-    setLumiNotice(null);
     setProgress((prev) => ({ ...prev, currentScreen: screen }));
     window.scrollTo({ top: 0, behavior: 'auto' });
-  };
-
-  const handleReturnLumiHome = () => {
-    const res = triggerReturnToLumiHome(LUMI_HOME_URL);
-    if (!res.navigated && res.notice) {
-      setLumiNotice(res.notice);
-    }
   };
 
   const handleStartMission = () => {
@@ -82,7 +71,6 @@ export default function App() {
 
   const handleResetMission = () => {
     const fresh = createInitialProgressState();
-    setLumiNotice(null);
     setProgress(fresh);
     saveProgressToSession(fresh);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -93,7 +81,6 @@ export default function App() {
       ...createInitialProgressState(),
       currentScreen: 'dashboard' as const,
     };
-    setLumiNotice(null);
     setProgress(fresh);
     saveProgressToSession(fresh);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -136,11 +123,8 @@ export default function App() {
     return (
       <TitleScreen
         progress={progress}
-        lumiNotice={lumiNotice}
-        onDismissNotice={() => setLumiNotice(null)}
         onStartMission={handleStartMission}
         onResetMission={handleResetMission}
-        onReturnLumiHome={handleReturnLumiHome}
       />
     );
   }
@@ -149,11 +133,8 @@ export default function App() {
     <div className="min-h-screen bg-[#f3f6fb] text-slate-900 flex flex-col">
       <TopBar
         progress={progress}
-        lumiNotice={lumiNotice}
-        onDismissNotice={() => setLumiNotice(null)}
-        onGoTitle={() => navigateTo('title')}
+        onGoHome={() => navigateTo('title')}
         onGoDashboard={() => navigateTo('dashboard')}
-        onReturnLumiHome={handleReturnLumiHome}
       />
 
       <div className="flex-1">
@@ -206,7 +187,7 @@ export default function App() {
             progress={progress}
             onRepeatMission={handleResetAndDashboard}
             onBackDashboard={() => navigateTo('dashboard')}
-            onGoHome={handleReturnLumiHome}
+            onGoHome={() => navigateTo('title')}
           />
         )}
       </div>

@@ -111,7 +111,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
             className="inline-flex items-center gap-2 px-5 py-3 min-h-[48px] text-sm sm:text-base font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
-            <span>Beranda Lumi</span>
+            <span>Beranda</span>
           </button>
         </div>
       </section>
